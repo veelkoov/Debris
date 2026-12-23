@@ -498,24 +498,22 @@ interface Map extends Collection, \Iterator
     //
 
     /**
-     * @template OutV of object|scalar|null
-     * @template OutK of object|scalar|null
+     * @template InV of object|scalar|null
      *
-     * @param iterable<OutV>                                $input
-     * @param (callable(OutV): OutK)|(\Closure(OutV): OutK) $valueToKeyFunction
+     * @param iterable<InV>                         $input
+     * @param (callable(InV): K)|(\Closure(InV): K) $valueToKeyFunction
      *
-     * @return static<OutK, OutV>
+     * @return static<K, V>
      */
     public static function fromValues(iterable $input, callable|\Closure $valueToKeyFunction): static;
 
     /**
-     * @template OutV of object|scalar|null
-     * @template OutK of object|scalar|null
+     * @template InK of object|scalar|null
      *
-     * @param iterable<OutK>                                $input
-     * @param (callable(OutK): OutV)|(\Closure(OutK): OutV) $keyToValueFunction
+     * @param iterable<InK>                         $input
+     * @param (callable(InK): V)|(\Closure(InK): V) $keyToValueFunction
      *
-     * @return static<OutK, OutV>
+     * @return static<K, V>
      */
     public static function fromKeys(iterable $input, callable|\Closure $keyToValueFunction): static;
 

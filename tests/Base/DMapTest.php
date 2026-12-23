@@ -117,7 +117,7 @@ final class DMapTest extends TestCase
 
         self::expectException(MissingKeyException::class);
         self::expectExceptionMessage('Missing stdClass key');
-        $subject->get(new \stdClass()); // @phpstan-ignore argument.type (Cannot construct with object keys)
+        $subject->get(new \stdClass());
     }
 
     #[Test]

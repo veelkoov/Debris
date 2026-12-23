@@ -5,5 +5,9 @@ parameters:
 		- tests
 	checkMissingOverrideMethodAttribute: true
 
+	# "library whose users might pass a wrong argument type to a function"
+	# https://phpstan.org/config-reference#treatphpdoctypesascertain
+	treatPhpDocTypesAsCertain: false
+
 includes:
 	- phar://phpstan.phar/conf/bleedingEdge.neon
