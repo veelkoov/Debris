@@ -95,6 +95,7 @@ final class DMapTest extends TestCase
     #[Test]
     public function get_returnsExisting(): void
     {
+        /** @var DMap<string, string> $subject */
         $subject = new DMap(['aKey' => 'aValue']);
 
         self::assertSame('aValue', $subject->get('aKey'));
@@ -123,6 +124,7 @@ final class DMapTest extends TestCase
     #[Test]
     public function getOrSet_returnsExisting(): void
     {
+        /** @var DMap<string, string> $subject */
         $subject = new DMap(['existingKey' => 'existingValue']);
 
         self::assertSame('existingValue', $subject->getOrSet('existingKey', static fn () => 'newValue'), 'Existing value should be returned');
@@ -131,6 +133,7 @@ final class DMapTest extends TestCase
     #[Test]
     public function getOrSet_returnsMissing(): void
     {
+        /** @var DMap<string, string> $subject */
         $subject = new DMap(['existingKey' => 'existingValue']);
 
         self::assertSame('newValue_1', $subject->getOrSet('missingKey', static fn () => 'newValue_1'), 'Default value should be returned');
@@ -165,6 +168,7 @@ final class DMapTest extends TestCase
     #[Test]
     public function getOrDefault_returnsMissing(): void
     {
+        /** @var DMap<string, string> $subject */
         $subject = new DMap(['existingKey' => 'existingValue']);
 
         self::assertSame('newValue_1', $subject->getOrDefault('missingKey', static fn () => 'newValue_1'), 'Default value should be returned');

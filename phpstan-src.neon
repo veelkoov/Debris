@@ -2,11 +2,13 @@ parameters:
 	level: max
 	paths:
 		- src
-		- tests
-	checkMissingOverrideMethodAttribute: true
 
-	# "library whose users might pass a wrong argument type to a function"
+	# Not really "tmp", but whatever
+	tmpDir: .phpstan.cache/src
+
+	checkMissingOverrideMethodAttribute: true
 	# https://phpstan.org/config-reference#treatphpdoctypesascertain
+	# "writing a library whose users might pass a wrong argument type to a function"
 	treatPhpDocTypesAsCertain: false
 
 includes:

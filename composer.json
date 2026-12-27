@@ -32,7 +32,7 @@
     ],
     "scripts": {
         "pcf": "vendor/bin/php-cs-fixer fix --diff -vv --allow-risky=yes",
-        "ps": "vendor/bin/phpstan analyse",
+        "ps": "vendor/bin/phpstan analyse -c phpstan-src.neon && vendor/bin/phpstan analyse -c phpstan-tests.neon",
         "pu": "vendor/bin/phpunit",
         "pu-cov": "XDEBUG_MODE=coverage vendor/bin/phpunit --coverage-html coverage --path-coverage"
     },
