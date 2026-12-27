@@ -2,7 +2,9 @@ parameters:
 	level: max
 	paths:
 		- tests
-	resultCachePath: .phpstan-tests.cache
+
+	# Not really "tmp", but whatever
+	tmpDir: .phpstan.cache/tests
 
 	checkMissingOverrideMethodAttribute: true
 	# https://phpstan.org/config-reference#treatphpdoctypesascertain
