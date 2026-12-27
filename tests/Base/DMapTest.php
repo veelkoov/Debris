@@ -95,6 +95,7 @@ final class DMapTest extends TestCase
     #[Test]
     public function get_returnsExisting(): void
     {
+        /** @var DMap<string, string> $subject */
         $subject = new DMap(['aKey' => 'aValue']);
 
         self::assertSame('aValue', $subject->get('aKey'));

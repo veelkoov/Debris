@@ -23,6 +23,7 @@ final class MapAnyAllTest extends TestCase
     #[Test]
     public function _any(): void
     {
+        /** @var DMap<int, string> $subject */
         $subject = new DMap([1 => 'a', 2 => 'b', 3 => 'c']);
 
         self::assertTrue($subject->any(static fn (int $key, string $value) => $key > 2 && $value > 'b'));
@@ -32,6 +33,7 @@ final class MapAnyAllTest extends TestCase
     #[Test]
     public function all(): void
     {
+        /** @var DMap<int, string> $subject */
         $subject = new DMap([1 => 'a', 2 => 'b', 3 => 'c']);
 
         self::assertTrue($subject->all(static fn (int $key, string $value) => $key > 0 && $value > '`'));
@@ -41,6 +43,7 @@ final class MapAnyAllTest extends TestCase
     #[Test]
     public function anyValue(): void
     {
+        /** @var DMap<int, string> $subject */
         $subject = new DMap([1 => 'a', 2 => 'b', 3 => 'c']);
 
         self::assertTrue($subject->anyValue(static fn (string $value) => $value > 'b'));
@@ -50,6 +53,7 @@ final class MapAnyAllTest extends TestCase
     #[Test]
     public function anyKey(): void
     {
+        /** @var DMap<int, string> $subject */
         $subject = new DMap([1 => 'a', 2 => 'b', 3 => 'c']);
 
         self::assertTrue($subject->anyKey(static fn (int $key) => $key > 2));
@@ -59,6 +63,7 @@ final class MapAnyAllTest extends TestCase
     #[Test]
     public function allValues(): void
     {
+        /** @var DMap<int, string> $subject */
         $subject = new DMap([1 => 'a', 2 => 'b', 3 => 'c']);
 
         self::assertTrue($subject->allValues(static fn (string $value) => $value > '`'));
@@ -68,6 +73,7 @@ final class MapAnyAllTest extends TestCase
     #[Test]
     public function allKeys(): void
     {
+        /** @var DMap<int, string> $subject */
         $subject = new DMap([1 => 'a', 2 => 'b', 3 => 'c']);
 
         self::assertTrue($subject->allKeys(static fn (int $key) => $key > 0));
