@@ -21,6 +21,7 @@ final class VecAnyAllTest extends TestCase
     #[Test]
     public function _any(): void
     {
+        /** @var DVec<int> $subject */
         $subject = new DVec([1, 2, 3]);
 
         self::assertTrue($subject->any(static fn (int $value) => $value > 2));
@@ -30,6 +31,7 @@ final class VecAnyAllTest extends TestCase
     #[Test]
     public function all(): void
     {
+        /** @var DVec<int> $subject */
         $subject = new DVec([1, 2, 3]);
 
         self::assertTrue($subject->all(static fn (int $value) => $value > 0));

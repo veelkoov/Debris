@@ -40,7 +40,7 @@ final class MapFromTest extends TestCase
         self::assertSame(['aA', 'bB'], $subject->getValuesArray());
 
         self::assertFalse($subject->contains('C'));
-        self::assertFalse($subject->contains(1)); // @phpstan-ignore argument.type (TESTING EXPECTATIONS)
+        self::assertFalse($subject->contains(1));
     }
 
     #[Test]
@@ -52,7 +52,7 @@ final class MapFromTest extends TestCase
         self::assertSame(['A', 'B'], $subject->getValuesArray());
 
         self::assertFalse($subject->contains('C'));
-        self::assertFalse($subject->contains(1)); // @phpstan-ignore argument.type (TESTING EXPECTATIONS)
+        self::assertFalse($subject->contains(1));
     }
 
     #[Test]
@@ -76,7 +76,7 @@ final class MapFromTest extends TestCase
         self::assertSame(['aA', 'bB'], $subject->getValuesArray());
 
         self::assertFalse($subject->contains('C'));
-        self::assertFalse($subject->contains(1)); // @phpstan-ignore argument.type (TESTING EXPECTATIONS)
+        self::assertFalse($subject->contains(1));
     }
 
     #[Test]
@@ -88,7 +88,7 @@ final class MapFromTest extends TestCase
         self::assertSame(['A', 'B'], $subject->getValuesArray());
 
         self::assertFalse($subject->contains('C'));
-        self::assertFalse($subject->contains(1)); // @phpstan-ignore argument.type (TESTING EXPECTATIONS)
+        self::assertFalse($subject->contains(1));
     }
 
     #[Test]
@@ -100,7 +100,7 @@ final class MapFromTest extends TestCase
         self::assertSame(['A', 'B'], $subject->getValuesArray());
 
         self::assertFalse($subject->contains('C'));
-        self::assertFalse($subject->contains(1)); // @phpstan-ignore argument.type (TESTING EXPECTATIONS)
+        self::assertFalse($subject->contains(1)); // @phpstan-ignore argument.type (Unneeded ignore means broken annotations)
     }
 
     #[Test]
@@ -113,9 +113,9 @@ final class MapFromTest extends TestCase
         self::assertSame(['A', 'B'], $subject->getValuesArray());
 
         self::assertFalse($subject->contains('C'));
-        self::assertFalse($subject->contains(1)); // @phpstan-ignore argument.type (TESTING EXPECTATIONS)
+        self::assertFalse($subject->contains(1));
         self::assertFalse($subject->hasKey('C'));
-        self::assertFalse($subject->hasKey(1)); // @phpstan-ignore argument.type (TESTING EXPECTATIONS)
+        self::assertFalse($subject->hasKey(1));
     }
 
     #[Test]
@@ -128,9 +128,9 @@ final class MapFromTest extends TestCase
         self::assertSame(['A', 'B'], $subject->getValuesArray());
 
         self::assertFalse($subject->contains('C'));
-        self::assertFalse($subject->contains(1)); // @phpstan-ignore argument.type (TESTING EXPECTATIONS)
+        self::assertFalse($subject->contains(1));
         self::assertFalse($subject->hasKey('C'));
-        self::assertFalse($subject->hasKey(1)); // @phpstan-ignore argument.type (TESTING EXPECTATIONS)
+        self::assertFalse($subject->hasKey(1));
     }
 
     #[Test]
@@ -143,8 +143,8 @@ final class MapFromTest extends TestCase
         self::assertSame(['A', 'B'], $subject->getValuesArray());
 
         self::assertFalse($subject->contains('C'));
-        self::assertFalse($subject->contains(1)); // @phpstan-ignore argument.type (TESTING EXPECTATIONS)
+        self::assertFalse($subject->contains(1)); // @phpstan-ignore argument.type (Unneeded ignore means broken annotations)
         self::assertFalse($subject->hasKey('C'));
-        self::assertFalse($subject->hasKey(1)); // @phpstan-ignore argument.type (TESTING EXPECTATIONS)
+        self::assertFalse($subject->hasKey(1)); // @phpstan-ignore argument.type (Unneeded ignore means broken annotations)
     }
 }
