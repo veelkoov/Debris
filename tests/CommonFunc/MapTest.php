@@ -55,7 +55,7 @@ final class MapTest extends TestCase
         $target = new StringVec();
         $result = $subject->mapInto($target, static fn (int $value) => (string) ($value * 2));
 
-        self::assertInstanceOf(StringVec::class, $result); // @phpstan-ignore staticMethod.alreadyNarrowedType (Unneded ignore means broken annotations)
+        self::assertInstanceOf(StringVec::class, $result); // @phpstan-ignore staticMethod.alreadyNarrowedType (Unneeded ignore means broken annotations)
         self::assertSame($target, $result);
         self::assertSame(['2', '4', '6'], $result->getValuesArray());
     }
@@ -82,7 +82,7 @@ final class MapTest extends TestCase
             ->mapInto(static fn (int $value) => (string) ($value * 2 % 10), $target)
         ;
 
-        self::assertInstanceOf(StringSet::class, $result); // @phpstan-ignore staticMethod.alreadyNarrowedType (Unneded ignore means broken annotations)
+        self::assertInstanceOf(StringSet::class, $result); // @phpstan-ignore staticMethod.alreadyNarrowedType (Unneeded ignore means broken annotations)
         self::assertSame($target, $result);
         self::assertSame(['0', '2', '4'], $result->getValuesArray());
     }
@@ -107,7 +107,7 @@ final class MapTest extends TestCase
             ->mapInto($target, static fn (string $key, int $value) => [$value * 2, $key.$key])
         ;
 
-        self::assertInstanceOf(IntToString::class, $result); // @phpstan-ignore staticMethod.alreadyNarrowedType (Unneded ignore means broken annotations)
+        self::assertInstanceOf(IntToString::class, $result); // @phpstan-ignore staticMethod.alreadyNarrowedType (Unneeded ignore means broken annotations)
         self::assertSame($target, $result);
         self::assertSame([2, 4, 6], $result->getKeysArray());
         self::assertSame(['aa', 'bb', 'cc'], $result->getValuesArray());
@@ -133,7 +133,7 @@ final class MapTest extends TestCase
             ->mapKeysInto($target, static fn (string $key) => 10 + (\ord($key) - \ord('a')))
         ;
 
-        self::assertInstanceOf(IntToString::class, $result); // @phpstan-ignore staticMethod.alreadyNarrowedType (Unneded ignore means broken annotations)
+        self::assertInstanceOf(IntToString::class, $result); // @phpstan-ignore staticMethod.alreadyNarrowedType (Unneeded ignore means broken annotations)
         self::assertSame($target, $result);
         self::assertSame([10, 11, 12], $result->getKeysArray());
         self::assertSame(['aa', 'bb', 'cc'], $result->getValuesArray());
@@ -159,7 +159,7 @@ final class MapTest extends TestCase
             ->mapValuesInto($target, static fn (string $value) => 2 * (int) $value)
         ;
 
-        self::assertInstanceOf(StringToInt::class, $result); // @phpstan-ignore staticMethod.alreadyNarrowedType (Unneded ignore means broken annotations)
+        self::assertInstanceOf(StringToInt::class, $result); // @phpstan-ignore staticMethod.alreadyNarrowedType (Unneeded ignore means broken annotations)
         self::assertSame($target, $result);
         self::assertSame(['a', 'b', 'c'], $result->getKeysArray());
         self::assertSame([2, 4, 6], $result->getValuesArray());
