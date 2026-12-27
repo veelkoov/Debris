@@ -38,9 +38,10 @@ final class MapTest extends TestCase
     #[Test]
     public function DVec_map(): void
     {
-        $result = (new DVec([1, 2, 3]))
-            ->map(static fn (int $value) => $value * 2)
-        ;
+        /** @var DVec<int> $subject */
+        $subject = new DVec([1, 2, 3]);
+
+        $result = $subject->map(static fn (int $value) => $value * 2);
 
         self::assertSame([2, 4, 6], $result->getValuesArray());
     }
@@ -48,11 +49,11 @@ final class MapTest extends TestCase
     #[Test]
     public function DVec_mapInto(): void
     {
-        $target = new StringVec();
+        /** @var DVec<int> $subject */
+        $subject = new DVec([1, 2, 3]);
 
-        $result = (new DVec([1, 2, 3]))
-            ->mapInto($target, static fn (int $value) => (string) ($value * 2))
-        ;
+        $target = new StringVec();
+        $result = $subject->mapInto($target, static fn (int $value) => (string) ($value * 2));
 
         self::assertInstanceOf(StringVec::class, $result); // @phpstan-ignore staticMethod.alreadyNarrowedType (Unneded ignore means broken annotations)
         self::assertSame($target, $result);
@@ -62,10 +63,11 @@ final class MapTest extends TestCase
     #[Test]
     public function DSet_map(): void
     {
+        /** @var DSet<int> $subject */
+        $subject = new DSet([0, 1, 2, 5]);
+
         // Making sure 5 * 2 % 10 will be deduplicated with 0
-        $result = (new DSet([0, 1, 2, 5]))
-            ->map(static fn (int $value) => $value * 2 % 10)
-        ;
+        $result = ($subject)->map(static fn (int $value) => $value * 2 % 10);
 
         self::assertSame([0, 2, 4], $result->getValuesArray());
     }
