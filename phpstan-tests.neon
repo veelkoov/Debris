@@ -1,0 +1,17 @@
+parameters:
+	level: max
+	paths:
+		- tests
+	resultCachePath: .phpstan-tests.cache
+
+	checkMissingOverrideMethodAttribute: true
+	# https://phpstan.org/config-reference#treatphpdoctypesascertain
+	# "writing a library whose users might pass a wrong argument type to a function"
+	# HOWEVER we want to "test" the library's PHPDocs in tests as well
+	treatPhpDocTypesAsCertain: true
+
+	tips:
+		treatPhpDocTypesAsCertain: false
+
+includes:
+	- phar://phpstan.phar/conf/bleedingEdge.neon

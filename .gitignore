@@ -1,4 +1,3 @@
-/.php-cs-fixer.cache
-/.phpunit.cache/
-/coverage/
+/.*.cache
+/coverage*/
 /vendor/
